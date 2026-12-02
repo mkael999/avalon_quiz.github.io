@@ -1,4 +1,4 @@
-import { db, ensureAuth, loadQuiz, escapeHtml } from "./firebase-init.js";
+import { db, ensureAuth, loadQuiz, escapeHtml, describeError } from "./firebase-init.js";
 import { SESSION_ID } from "./firebase-config.js";
 import {
   ref,
@@ -155,9 +155,16 @@ function renderTable(rows) {
   body.innerHTML = rows.map((row) => {
     let currentCell = "—";
     if (row.current) {
-      currentCell = row.current.correct
-        ? '<span class="tag tag-correct">верно</span>'
-        : '<span class="tag tag-wrong">неверно</span>';
+      const exact = row.current.exact !== undefined
+        ? row.current.exact
+        : Boolean(row.current.correct);
+      if (exact) {
+        currentCell = '<span class="tag tag-correct">верно</span>';
+      } else if (row.current.correct) {
+        currentCell = '<span class="tag tag-partial">частично</span>';
+      } else {
+        currentCell = '<span class="tag tag-wrong">неверно</span>';
+      }
     } else if (status() === "question") {
       currentCell = '<span class="tag tag-waiting">думает</span>';
     }
@@ -312,8 +319,12 @@ function exportCsv() {
 
     quiz.questions.forEach((question, index) => {
       const answer = answers && answers[index] ? answers[index][row.pid] : null;
-      if (!answer) line.push("—");
-      else line.push(answer.correct ? "верно" : "неверно");
+      if (!answer) {
+        line.push("—");
+      } else {
+        const exact = answer.exact !== undefined ? answer.exact : Boolean(answer.correct);
+        line.push(exact ? "верно" : answer.correct ? "частично" : "неверно");
+      }
     });
 
     lines.push(line.join(";"));
@@ -433,8 +444,7 @@ async function init() {
       autoAdvance();
     }, 1000);
   } catch (error) {
-    const message = error && error.message ? error.message : "Неизвестная ошибка";
-    alert("Не удалось запустить панель: " + message);
+    alert("Не удалось запустить панель: " + describeError(error));
   }
 }
 

@@ -1,4 +1,4 @@
-import { db, ensureAuth, loadQuiz, escapeHtml } from "./firebase-init.js";
+import { db, ensureAuth, loadQuiz, escapeHtml, describeError } from "./firebase-init.js";
 import { SESSION_ID } from "./firebase-config.js";
 import {
   ref,
@@ -28,6 +28,11 @@ let currentScreen = "loading";
 let tickHandle = null;
 let joining = false;
 
+// Локально выбранные варианты для вопроса с мультивыбором:
+// переживают перерисовки, которые приходят от Firebase.
+let pendingSelection = new Set();
+let pendingQuestionIndex = null;
+
 /* ---------- Утилиты ---------- */
 
 function showScreen(name) {
@@ -56,6 +61,47 @@ function msLeft(startedAt, seconds) {
 
 function formatLeft(ms) {
   return Math.ceil(ms / 1000);
+}
+
+/* ---------- Баллы и правильные варианты ---------- */
+
+function correctIds(question) {
+  const value = question.correct;
+  if (Array.isArray(value)) return value.map(String);
+  if (value === undefined || value === null) return [];
+  return [String(value)];
+}
+
+function questionPoints(question) {
+  const points = Number(question.points);
+  return Number.isFinite(points) && points > 0 ? points : 1;
+}
+
+function maxPointsFor(question) {
+  return questionPoints(question) * Math.max(1, correctIds(question).length);
+}
+
+/**
+ * Баллы за выбор игрока: по question.points за каждый верный вариант,
+ * минус столько же за каждый лишний (если не отключено через penalty: false).
+ */
+function scoreForSelection(question, selected) {
+  const correct = correctIds(question);
+  const perOption = questionPoints(question);
+  const hit = selected.filter((id) => correct.includes(id)).length;
+  const miss = selected.length - hit;
+  const penalty = question.penalty === false ? 0 : miss * perOption;
+  return Math.max(0, hit * perOption - penalty);
+}
+
+function pointsLabel(value) {
+  const n = Math.abs(Number(value) || 0);
+  const tail = n % 100;
+  const last = n % 10;
+  if (tail > 10 && tail < 20) return value + " баллов";
+  if (last === 1) return value + " балл";
+  if (last >= 2 && last <= 4) return value + " балла";
+  return value + " баллов";
 }
 
 function totalScore() {
@@ -100,6 +146,8 @@ function tick() {
 
     if (left <= 0 && !myAnswerFor(state.questionIndex)) {
       disableOptions();
+      const multiButton = $("submitMultiButton");
+      if (multiButton) multiButton.disabled = true;
       const note = $("answerNote");
       if (note) {
         note.hidden = false;
@@ -234,7 +282,36 @@ function disableOptions() {
   });
 }
 
-async function submitAnswer(optionId) {
+function selectedOptionIds() {
+  return [...document.querySelectorAll("#optionsList .option.is-selected")].map(
+    (button) => button.dataset.option
+  );
+}
+
+function updateMultiButton(locked) {
+  const button = $("submitMultiButton");
+  if (!button || button.hidden) return;
+  button.disabled = Boolean(locked) || pendingSelection.size === 0;
+}
+
+function toggleOption(button) {
+  if (button.disabled) return;
+
+  const optionId = button.dataset.option;
+  if (pendingSelection.has(optionId)) pendingSelection.delete(optionId);
+  else pendingSelection.add(optionId);
+
+  const selected = pendingSelection.has(optionId);
+  button.classList.toggle("is-selected", selected);
+  button.setAttribute("aria-pressed", selected ? "true" : "false");
+  updateMultiButton();
+}
+
+/**
+ * Отправляет ответ. Для одиночного вопроса передаётся id варианта,
+ * для мультивыбора — массив id.
+ */
+async function submitAnswer(selection) {
   if (!state || state.status !== "question" || !quiz) return;
 
   const index = state.questionIndex;
@@ -243,28 +320,40 @@ async function submitAnswer(optionId) {
   if (myAnswerFor(index)) return;
   if (msLeft(state.questionStartedAt, quiz.questionTimeSec) <= 0) return;
 
+  const validIds = question.options.map((option) => option.id);
+  const selected = question.multi
+    ? [...new Set(selection)].filter((id) => validIds.includes(id))
+    : [selection].filter((id) => validIds.includes(id));
+  if (!selected.length) return;
+
   disableOptions();
+  updateMultiButton(true);
 
   const elapsedMs = Math.max(0, Math.min(
     quiz.questionTimeSec * 1000,
     serverNow() - (state.questionStartedAt || serverNow())
   ));
-  const correct = optionId === question.correct;
-  const speedBonus = correct
-    ? Math.round(50 * (1 - elapsedMs / (quiz.questionTimeSec * 1000)))
-    : 0;
+
+  const points = scoreForSelection(question, selected);
+  const maxPoints = maxPointsFor(question);
 
   try {
     await set(ref(db, SESSION_PATH + "/answers/" + index + "/" + uid), {
       playerId: uid,
       name: playerName,
       questionId: question.id,
-      choice: optionId,
-      correct,
-      points: correct ? 100 + speedBonus : 0,
+      choice: selected[0],
+      choices: selected,
+      correct: points > 0,
+      exact: points >= maxPoints,
+      points,
+      maxPoints,
       timeMs: Math.round(elapsedMs),
       answeredAt: serverTimestamp()
     });
+
+    pendingSelection.clear();
+    updateMultiButton(true);
   } catch (error) {
     showError("Не удалось отправить ответ: " + (error.message || "неизвестная ошибка"));
   }
@@ -316,8 +405,27 @@ function renderQuestion() {
     return;
   }
 
+  if (pendingQuestionIndex !== index) {
+    pendingQuestionIndex = index;
+    pendingSelection.clear();
+  }
+
   const counter = $("questionCounter");
   if (counter) counter.textContent = "Вопрос " + (index + 1) + " из " + quiz.questions.length;
+
+  const blockEl = $("questionBlock");
+  if (blockEl) {
+    blockEl.textContent = question.blockTitle || "";
+    blockEl.hidden = !question.blockTitle;
+  }
+
+  const pointsEl = $("questionPoints");
+  if (pointsEl) {
+    pointsEl.textContent = question.multi
+      ? "За каждый верный вариант: +" + questionPoints(question)
+      : "За верный ответ: +" + questionPoints(question);
+    pointsEl.hidden = false;
+  }
 
   const image = $("questionImage");
   if (image) {
@@ -348,26 +456,52 @@ function renderQuestion() {
       button.innerHTML =
         '<span class="option-key">' + escapeHtml(option.id) + "</span>" +
         "<span>" + escapeHtml(option.text) + "</span>";
-      button.addEventListener("click", () => submitAnswer(option.id));
+      if (question.multi) {
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", () => toggleOption(button));
+      } else {
+        button.addEventListener("click", () => submitAnswer(option.id));
+      }
       list.appendChild(button);
     });
   }
 
   const mine = myAnswerFor(index);
-  const note = $("answerNote");
+  const expired = msLeft(state.questionStartedAt, quiz.questionTimeSec) <= 0;
+  const multiButton = $("submitMultiButton");
+  const multiHint = $("multiHint");
+
+  if (multiHint) multiHint.hidden = !question.multi;
+  if (multiButton) {
+    multiButton.hidden = !question.multi;
+    multiButton.textContent = mine ? "Ответ отправлен" : "Подтвердить ответ";
+  }
+
+  let chosen = [];
+  if (mine) {
+    if (Array.isArray(mine.choices)) chosen = mine.choices.map(String);
+    else if (mine.choice) chosen = [String(mine.choice)];
+  } else if (question.multi) {
+    chosen = [...pendingSelection];
+  }
 
   document.querySelectorAll("#optionsList .option").forEach((button) => {
     const optionId = button.dataset.option;
-    button.classList.toggle("is-selected", Boolean(mine) && mine.choice === optionId);
-    button.disabled = Boolean(mine) || msLeft(state.questionStartedAt, quiz.questionTimeSec) <= 0;
+    const selected = chosen.includes(optionId);
+    button.classList.toggle("is-selected", selected);
+    if (question.multi) button.setAttribute("aria-pressed", selected ? "true" : "false");
+    button.disabled = Boolean(mine) || expired;
   });
 
+  updateMultiButton(Boolean(mine) || expired);
+
+  const note = $("answerNote");
   if (mine) {
     if (note) {
       note.hidden = false;
       note.textContent = "Ответ принят. Ждём остальных…";
     }
-  } else if (msLeft(state.questionStartedAt, quiz.questionTimeSec) <= 0) {
+  } else if (expired) {
     if (note) {
       note.hidden = false;
       note.textContent = "Время вышло. Ждём остальных…";
@@ -391,15 +525,30 @@ function renderReveal() {
   const counter = $("revealCounter");
   if (counter) counter.textContent = "Вопрос " + (index + 1) + " из " + quiz.questions.length;
 
+  const blockEl = $("revealBlock");
+  if (blockEl) {
+    blockEl.textContent = question.blockTitle || "";
+    blockEl.hidden = !question.blockTitle;
+  }
+
+  const pointsPill = $("revealPointsPill");
+  if (pointsPill) {
+    pointsPill.textContent = "Максимум за вопрос: " + maxPointsFor(question);
+    pointsPill.hidden = false;
+  }
+
   const mine = myAnswerFor(index);
   const verdict = $("revealVerdict");
   if (verdict) {
     if (!mine) {
       verdict.className = "verdict is-missed";
       verdict.textContent = "Вы не ответили";
-    } else if (mine.correct) {
+    } else if (mine.exact !== undefined ? mine.exact : mine.correct) {
       verdict.className = "verdict is-correct";
       verdict.textContent = "Верно!";
+    } else if (mine.correct) {
+      verdict.className = "verdict is-partial";
+      verdict.textContent = "Частично верно";
     } else {
       verdict.className = "verdict is-wrong";
       verdict.textContent = "Неверно";
@@ -409,10 +558,18 @@ function renderReveal() {
   const questionEl = $("revealQuestion");
   if (questionEl) questionEl.textContent = question.text;
 
-  const correctOption = question.options.find((option) => option.id === question.correct);
+  const ids = correctIds(question);
+  const correctTexts = ids.map((id) => {
+    const option = question.options.find((item) => String(item.id) === id);
+    return option ? option.text : id;
+  });
   const correctEl = $("revealCorrect");
   if (correctEl) {
-    correctEl.textContent = "Правильный ответ: " + (correctOption ? correctOption.text : question.correct);
+    if (correctTexts.length > 1) {
+      correctEl.textContent = "Правильные ответы: " + correctTexts.join("; ");
+    } else {
+      correctEl.textContent = "Правильный ответ: " + (correctTexts[0] || ids.join(", "));
+    }
   }
 
   const image = $("revealImage");
@@ -433,8 +590,11 @@ function renderReveal() {
   if (points) {
     if (!mine) {
       points.textContent = "В этот раз без баллов — но впереди ещё вопросы.";
-    } else if (mine.correct) {
-      points.textContent = "+" + mine.points + " баллов";
+    } else if (mine.points > 0) {
+      const max = mine.maxPoints || maxPointsFor(question);
+      points.textContent = mine.points >= max
+        ? "+" + pointsLabel(mine.points)
+        : "+" + mine.points + " из " + max + " баллов";
     } else {
       points.textContent = "0 баллов за этот вопрос";
     }
@@ -455,10 +615,14 @@ function renderFinished() {
   if (details) {
     const answered = myAnswersCount();
     const correctCount = answers
-      ? Object.values(answers).filter((perPlayer) => perPlayer && perPlayer[uid] && perPlayer[uid].correct).length
+      ? Object.values(answers).filter((perPlayer) => {
+          const answer = perPlayer && perPlayer[uid];
+          if (!answer) return false;
+          return answer.exact !== undefined ? answer.exact : Boolean(answer.correct);
+        }).length
       : 0;
     details.textContent =
-      "Правильных ответов: " + correctCount + " из " + answered +
+      "Полностью верных ответов: " + correctCount + " из " + answered +
       " (всего вопросов — " + quiz.questions.length + ").";
   }
 
@@ -472,6 +636,8 @@ function listenState() {
     state = snapshot.val() || { status: "idle" };
     if (state.status !== "question") {
       renderedQuestionIndex = null;
+      pendingQuestionIndex = null;
+      pendingSelection.clear();
     }
     render();
   });
@@ -561,6 +727,13 @@ function bindUI() {
   const retry = $("retryButton");
   if (retry) retry.addEventListener("click", () => window.location.reload());
 
+  const multiSubmit = $("submitMultiButton");
+  if (multiSubmit) {
+    multiSubmit.addEventListener("click", () => {
+      if (pendingSelection.size) submitAnswer([...pendingSelection]);
+    });
+  }
+
   const door = $("adminDoor");
   if (door) door.addEventListener("click", openAdminModal);
 
@@ -620,14 +793,7 @@ async function init() {
     if (!playerName) showScreen("login");
     tickHandle = setInterval(tick, 250);
   } catch (error) {
-    const message = error && error.message ? error.message : "Неизвестная ошибка";
-    if (message.includes("permission")) {
-      showError(
-        "Firebase не разрешает доступ. Проверьте, что включена анонимная авторизация и загружены правила базы данных."
-      );
-    } else {
-      showError(message);
-    }
+    showError(describeError(error));
   }
 }
 

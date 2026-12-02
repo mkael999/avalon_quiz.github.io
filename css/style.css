@@ -570,6 +570,28 @@ select.input {
   opacity: 0.55;
 }
 
+.question-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pill-soft {
+  background: var(--ice-50);
+  border: 1px solid var(--blue-100);
+  color: var(--blue-600);
+  font-weight: 600;
+}
+
+.multi-hint {
+  margin: 14px 0 0;
+}
+
+.multi-submit {
+  margin-top: 16px;
+}
+
 .answer-note {
   margin: 18px 0 0;
   padding: 12px 16px;
@@ -605,6 +627,11 @@ select.input {
 
 .verdict.is-missed {
   color: var(--muted);
+  background: var(--ice-100);
+}
+
+.verdict.is-partial {
+  color: var(--blue-700);
   background: var(--ice-100);
 }
 
@@ -851,6 +878,11 @@ select.input {
 
 .tag-waiting {
   color: var(--blue-700);
+  background: var(--ice-100);
+}
+
+.tag-partial {
+  color: var(--blue-600);
   background: var(--ice-100);
 }
 

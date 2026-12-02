@@ -90,11 +90,21 @@
             <span class="timer-value">30</span><span class="timer-unit">сек</span>
           </span>
         </div>
+        <div class="question-meta">
+          <span id="questionBlock" class="pill pill-soft" hidden></span>
+          <span id="questionPoints" class="pill pill-soft" hidden></span>
+        </div>
         <div class="timer-bar"><div id="questionTimerBar" class="timer-bar-fill"></div></div>
 
         <img id="questionImage" class="question-image" alt="" hidden>
         <h2 id="questionText" class="question-text"></h2>
         <div id="optionsList" class="options"></div>
+        <p id="multiHint" class="hint multi-hint" hidden>
+          Можно выбрать несколько вариантов. За каждый верный — баллы, за каждый лишний — минус.
+        </p>
+        <button id="submitMultiButton" class="btn btn-primary btn-block multi-submit" type="button" hidden>
+          Подтвердить ответ
+        </button>
         <p id="answerNote" class="answer-note" hidden>Ответ принят. Ждём остальных…</p>
       </div>
     </section>
@@ -106,6 +116,10 @@
           <span class="timer" id="revealTimer">
             <span class="timer-value">20</span><span class="timer-unit">сек</span>
           </span>
+        </div>
+        <div class="question-meta">
+          <span id="revealBlock" class="pill pill-soft" hidden></span>
+          <span id="revealPointsPill" class="pill pill-soft" hidden></span>
         </div>
         <div class="timer-bar"><div id="revealTimerBar" class="timer-bar-fill"></div></div>
 
