@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="Сервер и знак вопроса">
+  <defs>
+    <linearGradient id="q5bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6faff"/>
+      <stop offset="1" stop-color="#dbe9fb"/>
+    </linearGradient>
+    <linearGradient id="q5srv" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a5fb4"/>
+      <stop offset="1" stop-color="#0b2a5b"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="320" rx="24" fill="url(#q5bg)"/>
+  <g transform="translate(250 168)">
+    <rect x="-96" y="-84" width="192" height="52" rx="12" fill="url(#q5srv)"/>
+    <rect x="-96" y="-18" width="192" height="52" rx="12" fill="url(#q5srv)" opacity="0.85"/>
+    <rect x="-96" y="48" width="192" height="52" rx="12" fill="url(#q5srv)" opacity="0.7"/>
+    <circle cx="-70" cy="-58" r="6" fill="#8fc0f0"/>
+    <circle cx="-70" cy="8" r="6" fill="#8fc0f0"/>
+    <circle cx="-70" cy="74" r="6" fill="#8fc0f0"/>
+    <path d="M-40 -58 H60 M-40 8 H60 M-40 74 H60" stroke="#4a90e2" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+  </g>
+  <g transform="translate(470 150)">
+    <circle r="76" fill="#ffffff" stroke="#8fc0f0" stroke-width="5"/>
+    <text x="0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="104" font-weight="800" fill="#1f6fd0">?</text>
+  </g>
+  <g stroke="#4a90e2" stroke-width="2.5" stroke-linecap="round" opacity="0.8">
+    <path d="M98 66 v14 M91 73 h14 M94 69 l8 8 M102 69 l-8 8"/>
+    <path d="M556 262 v14 M549 269 h14 M552 265 l8 8 M560 265 l-8 8"/>
+  </g>
+</svg>

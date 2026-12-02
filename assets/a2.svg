@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="Снимок изменений в истории">
+  <defs>
+    <linearGradient id="a2bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6faff"/>
+      <stop offset="1" stop-color="#dbe9fb"/>
+    </linearGradient>
+    <linearGradient id="a2card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eaf3ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="320" rx="24" fill="url(#a2bg)"/>
+  <g transform="translate(320 160)">
+    <rect x="-150" y="-104" width="300" height="208" rx="20" fill="url(#a2card)" stroke="#8fc0f0" stroke-width="4"/>
+    <circle cx="0" cy="-44" r="26" fill="#dbe9fb"/>
+    <circle cx="0" cy="-44" r="10" fill="#1f6fd0"/>
+    <path d="M-64 34 L-16 -18 L28 30 L62 2 L104 44" fill="none" stroke="#4a90e2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-110 64 H110" stroke="#8fc0f0" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g stroke="#4a90e2" stroke-width="2.5" stroke-linecap="round" opacity="0.75">
+    <path d="M78 62 v14 M71 69 h14 M74 65 l8 8 M82 65 l-8 8"/>
+    <path d="M566 250 v14 M559 257 h14 M562 253 l8 8 M570 253 l-8 8"/>
+  </g>
+</svg>

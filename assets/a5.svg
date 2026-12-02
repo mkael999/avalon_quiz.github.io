@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="Чайник с кодом 418">
+  <defs>
+    <linearGradient id="a5bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6faff"/>
+      <stop offset="1" stop-color="#dbe9fb"/>
+    </linearGradient>
+    <linearGradient id="a5pot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a90e2"/>
+      <stop offset="1" stop-color="#124a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="320" rx="24" fill="url(#a5bg)"/>
+  <g transform="translate(320 176)">
+    <ellipse cx="0" cy="92" rx="132" ry="16" fill="#8fc0f0" opacity="0.35"/>
+    <path d="M-92 -18 h184 a14 14 0 0 1 14 14 v24 a106 106 0 0 1 -212 0 v-24 a14 14 0 0 1 14 -14 z" fill="url(#a5pot)"/>
+    <path d="M-92 -18 C-140 -18 -156 12 -150 40" fill="none" stroke="#124a8a" stroke-width="14" stroke-linecap="round"/>
+    <path d="M104 4 a30 30 0 0 1 0 44" fill="none" stroke="#124a8a" stroke-width="12" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-18" rx="92" ry="14" fill="#cfe3fa"/>
+    <rect x="-28" y="-46" width="56" height="20" rx="10" fill="#1a5fb4"/>
+    <text x="0" y="60" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="800" fill="#ffffff">418</text>
+    <path d="M-40 -74 c-14 -14 14 -22 0 -38" fill="none" stroke="#8fc0f0" stroke-width="7" stroke-linecap="round"/>
+    <path d="M10 -74 c-14 -14 14 -22 0 -38" fill="none" stroke="#8fc0f0" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g stroke="#4a90e2" stroke-width="2.5" stroke-linecap="round" opacity="0.8">
+    <path d="M96 70 v14 M89 77 h14 M92 73 l8 8 M100 73 l-8 8"/>
+    <path d="M548 82 v14 M541 89 h14 M544 85 l8 8 M552 85 l-8 8"/>
+    <path d="M118 252 v14 M111 259 h14 M114 255 l8 8 M122 255 l-8 8"/>
+  </g>
+</svg>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#124a8a">
+  <title>Панель ведущего — Авалон: Код, Хаос и Кофе</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎛️</text></svg>">
+</head>
+<body>
+  <div class="snowfall" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <main class="app">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">❄</span>
+        <span class="brand-text">Авалон · ведущий</span>
+      </div>
+      <div class="garland" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </header>
+
+    <section id="screen-gate" class="screen is-active">
+      <div class="card login-card">
+        <p class="eyebrow">Панель ведущего</p>
+        <h1 class="quiz-title">Служебный<br><span>вход</span></h1>
+        <p class="lead">Пароль знает только ведущий квиза.</p>
+
+        <form id="gateForm" class="login-form" novalidate>
+          <label class="field">
+            <span class="field-label">Пароль</span>
+            <input id="gatePassword" class="input" type="password" autocomplete="off" required>
+          </label>
+          <p id="gateError" class="form-error" role="alert" hidden>Неверный пароль</p>
+          <button class="btn btn-primary btn-block" type="submit">Войти в панель</button>
+        </form>
+
+        <p class="hint"><a class="link" href="./index.html">← Вернуться к экрану игрока</a></p>
+      </div>
+    </section>
+
+    <section id="screen-admin" class="screen">
+      <div class="admin-head">
+        <div>
+          <p class="eyebrow">Панель ведущего</p>
+          <h1 class="admin-title">Авалон: Код, Хаос и Кофе</h1>
+        </div>
+        <div class="admin-head-actions">
+          <a class="btn btn-ghost btn-small" href="./index.html" target="_blank" rel="noopener">Экран игрока</a>
+          <button id="logoutButton" class="btn btn-ghost btn-small" type="button">Выйти</button>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-label">Статус</span>
+          <strong id="statStatus">—</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Вопрос</span>
+          <strong id="statQuestion">—</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">На связи</span>
+          <strong id="statOnline">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Ответили</span>
+          <strong id="statAnswered">0</strong>
+        </div>
+      </div>
+
+      <div class="card admin-controls-card">
+        <div class="admin-controls">
+          <button id="startButton" class="btn btn-primary" type="button">Запустить квиз</button>
+          <button id="revealButton" class="btn btn-ghost" type="button">Показать ответ</button>
+          <button id="nextButton" class="btn btn-ghost" type="button">Следующий вопрос</button>
+          <button id="finishButton" class="btn btn-ghost" type="button">Завершить</button>
+          <button id="resetButton" class="btn btn-danger" type="button">Сбросить</button>
+          <button id="exportButton" class="btn btn-ghost" type="button">Экспорт CSV</button>
+        </div>
+        <p id="adminHint" class="hint">Нажмите «Запустить квиз», когда все игроки подключатся.</p>
+      </div>
+
+      <div class="card players-card">
+        <div class="card-head">
+          <h2>Игроки</h2>
+          <span id="playersCount" class="pill">0</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="players-table">
+            <thead>
+              <tr>
+                <th>Игрок</th>
+                <th>Статус</th>
+                <th>Баллы</th>
+                <th>Правильных</th>
+                <th>Текущий вопрос</th>
+              </tr>
+            </thead>
+            <tbody id="playersBody"></tbody>
+          </table>
+        </div>
+
+        <p id="playersEmpty" class="hint" hidden>
+          Пока никто не подключился. Отправьте команде ссылку на экран игрока.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>

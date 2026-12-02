@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#124a8a">
+  <title>Авалон: Код, Хаос и Кофе — новогодний квиз</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>">
+</head>
+<body>
+  <div class="snowfall" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <main class="app">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">❄</span>
+        <span class="brand-text">Авалон</span>
+      </div>
+      <div class="garland" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </header>
+
+    <section id="screen-loading" class="screen is-active">
+      <div class="card center-card">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="lead">Натягиваем гирлянды и завариваем кофе…</p>
+      </div>
+    </section>
+
+    <section id="screen-error" class="screen">
+      <div class="card center-card">
+        <div class="big-emoji" aria-hidden="true">🎁</div>
+        <h2>Что-то пошло не по плану</h2>
+        <p id="errorText" class="lead"></p>
+        <button id="retryButton" class="btn btn-primary" type="button">Попробовать снова</button>
+      </div>
+    </section>
+
+    <section id="screen-login" class="screen">
+      <div class="card login-card">
+        <p class="eyebrow">Новогодний квиз команды</p>
+        <h1 class="quiz-title">Авалон:<br><span>Код, Хаос и Кофе</span></h1>
+        <p class="lead">Выберите своё имя — и присоединяйтесь к игре.</p>
+
+        <form id="loginForm" class="login-form" novalidate>
+          <label class="field">
+            <span class="field-label">Кто вы?</span>
+            <select id="playerSelect" class="input" required>
+              <option value="">— выберите имя —</option>
+            </select>
+          </label>
+
+          <label class="field" id="customNameField" hidden>
+            <span class="field-label">Ваше имя</span>
+            <input id="customName" class="input" type="text" maxlength="24"
+                   placeholder="Например, Анна" autocomplete="off">
+          </label>
+
+          <p id="loginError" class="form-error" role="alert" hidden></p>
+
+          <button class="btn btn-primary btn-block" type="submit">Войти в квиз</button>
+        </form>
+
+        <p class="hint">Имя должно быть настоящим: так ведущий увидит, кто играет.</p>
+      </div>
+    </section>
+
+    <section id="screen-waiting" class="screen">
+      <div class="card center-card waiting-card">
+        <div class="waiting-orb" aria-hidden="true">❄</div>
+        <p class="eyebrow">Вы в игре</p>
+        <h2 id="waitingName" class="waiting-name"></h2>
+        <p class="lead">Ведущий ещё не запустил квиз. Не закрывайте вкладку — старт будет здесь.</p>
+        <p class="hint" id="waitingPlayers"></p>
+        <button id="changeNameButton" class="btn btn-ghost btn-small" type="button">Сменить имя</button>
+      </div>
+    </section>
+
+    <section id="screen-question" class="screen">
+      <div class="card question-card">
+        <div class="question-top">
+          <span class="pill" id="questionCounter">Вопрос 1 из 5</span>
+          <span class="timer" id="questionTimer">
+            <span class="timer-value">30</span><span class="timer-unit">сек</span>
+          </span>
+        </div>
+        <div class="timer-bar"><div id="questionTimerBar" class="timer-bar-fill"></div></div>
+
+        <img id="questionImage" class="question-image" alt="" hidden>
+        <h2 id="questionText" class="question-text"></h2>
+        <div id="optionsList" class="options"></div>
+        <p id="answerNote" class="answer-note" hidden>Ответ принят. Ждём остальных…</p>
+      </div>
+    </section>
+
+    <section id="screen-reveal" class="screen">
+      <div class="card reveal-card">
+        <div class="question-top">
+          <span class="pill" id="revealCounter">Вопрос 1 из 5</span>
+          <span class="timer" id="revealTimer">
+            <span class="timer-value">20</span><span class="timer-unit">сек</span>
+          </span>
+        </div>
+        <div class="timer-bar"><div id="revealTimerBar" class="timer-bar-fill"></div></div>
+
+        <div id="revealVerdict" class="verdict"></div>
+        <h2 id="revealQuestion" class="question-text"></h2>
+        <p id="revealCorrect" class="correct-answer"></p>
+        <img id="revealImage" class="question-image" alt="" hidden>
+
+        <div class="explanation">
+          <h3>Расшифровка</h3>
+          <p id="revealExplanation"></p>
+        </div>
+
+        <p id="revealPoints" class="points-note"></p>
+      </div>
+    </section>
+
+    <section id="screen-finished" class="screen">
+      <div class="card finish-card">
+        <div class="finish-badge" aria-hidden="true">🎄</div>
+        <h2>Квиз завершён!</h2>
+        <p id="finishName" class="lead"></p>
+        <div class="score-big"><span id="finishScore">0</span><small>баллов</small></div>
+        <p id="finishDetails" class="lead"></p>
+        <p class="hint">Спасибо за игру. С наступающим Новым годом!</p>
+      </div>
+    </section>
+  </main>
+
+  <button id="adminDoor" class="admin-door" type="button" aria-label="Служебный вход">❄</button>
+
+  <div id="adminModal" class="modal" hidden>
+    <div class="modal-card card">
+      <h2>Служебный вход</h2>
+      <p class="hint">Только для ведущего квиза.</p>
+      <form id="adminForm">
+        <input id="adminPassword" class="input" type="password" placeholder="Пароль"
+               autocomplete="off" aria-label="Пароль администратора">
+        <p id="adminError" class="form-error" role="alert" hidden>Неверный пароль</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="adminCancel">Отмена</button>
+          <button type="submit" class="btn btn-primary">Войти</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./js/quiz.js"></script>
+</body>
+</html>
