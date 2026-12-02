@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="Первый интернет-стрим и знак вопроса">
+  <defs>
+    <linearGradient id="q7bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6faff"/>
+      <stop offset="1" stop-color="#dbe9fb"/>
+    </linearGradient>
+    <linearGradient id="q7screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a5fb4"/>
+      <stop offset="1" stop-color="#0b2a5b"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="320" rx="24" fill="url(#q7bg)"/>
+
+  <g transform="translate(266 162)">
+    <rect x="-176" y="-108" width="352" height="216" rx="18" fill="#ffffff" stroke="#8fc0f0" stroke-width="4"/>
+    <rect x="-154" y="-86" width="308" height="172" rx="12" fill="url(#q7screen)"/>
+    <circle cx="124" cy="-64" r="8" fill="#ff5b5b"/>
+    <text x="96" y="-58" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#ff8f8f" letter-spacing="2">1993</text>
+    <circle cx="0" cy="0" r="52" fill="#ffffff" opacity="0.14"/>
+    <text x="0" y="26" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="84" font-weight="800" fill="#cfe3fa">?</text>
+    <path d="M-128 108 h44" stroke="#4a90e2" stroke-width="10" stroke-linecap="round"/>
+    <path d="M84 108 h44" stroke="#4a90e2" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(520 96)">
+    <rect x="-46" y="-26" width="92" height="52" rx="12" fill="#0b2a5b"/>
+    <circle cx="0" cy="0" r="16" fill="#4a90e2"/>
+    <circle cx="0" cy="0" r="7" fill="#ffffff"/>
+    <path d="M0 26 v24" stroke="#0b2a5b" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <g fill="none" stroke="#4a90e2" stroke-width="4" stroke-linecap="round" opacity="0.8">
+    <path d="M478 112 C452 124 438 132 422 138"/>
+    <path d="M480 122 C460 134 450 140 436 144"/>
+  </g>
+
+  <g stroke="#4a90e2" stroke-width="2.5" stroke-linecap="round" opacity="0.8">
+    <path d="M70 246 v14 M63 253 h14 M66 249 l8 8 M74 249 l-8 8"/>
+  </g>
+</svg>

@@ -1,29 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="Сервер, молния и разлетающиеся снежинки">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="Плед с искрами статического электричества">
   <defs>
     <linearGradient id="q3bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f6faff"/>
       <stop offset="1" stop-color="#dbe9fb"/>
     </linearGradient>
-    <linearGradient id="q3srv" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="q3plaid" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1a5fb4"/>
       <stop offset="1" stop-color="#0b2a5b"/>
     </linearGradient>
   </defs>
   <rect width="640" height="320" rx="24" fill="url(#q3bg)"/>
-  <g transform="translate(320 168)">
-    <rect x="-96" y="-88" width="192" height="56" rx="12" fill="url(#q3srv)"/>
-    <rect x="-96" y="-18" width="192" height="56" rx="12" fill="url(#q3srv)" opacity="0.85"/>
-    <rect x="-96" y="52" width="192" height="56" rx="12" fill="url(#q3srv)" opacity="0.7"/>
-    <circle cx="-70" cy="-60" r="7" fill="#8fc0f0"/>
-    <circle cx="-70" cy="10" r="7" fill="#8fc0f0"/>
-    <circle cx="-70" cy="80" r="7" fill="#8fc0f0"/>
-    <path d="M-30 -58 H66 M-30 12 H66 M-30 82 H66" stroke="#4a90e2" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+
+  <g transform="translate(320 158)">
+    <rect x="-140" y="-78" width="280" height="156" rx="20" fill="url(#q3plaid)"/>
+    <g stroke="#4a90e2" stroke-width="4" opacity="0.55">
+      <path d="M-96 -78 V78 M-48 -78 V78 M0 -78 V78 M48 -78 V78 M96 -78 V78"/>
+      <path d="M-140 -24 H140 M-140 28 H140"/>
+    </g>
+    <g stroke="#8fc0f0" stroke-width="7" stroke-linecap="round">
+      <path d="M-120 78 v22 M-98 78 v16 M-76 78 v22 M-54 78 v16 M-32 78 v22 M-10 78 v16 M12 78 v22 M34 78 v16 M56 78 v22 M78 78 v16 M100 78 v22 M120 78 v16"/>
+    </g>
   </g>
-  <path d="M356 58 L306 150 H342 L318 214 L392 128 H352 L380 58 Z" fill="#ffd166" stroke="#e6a700" stroke-width="3" stroke-linejoin="round"/>
+
+  <g fill="#ffd166" stroke="#e6a700" stroke-width="3" stroke-linejoin="round">
+    <path d="M148 78 L166 100 H154 L170 128 L138 96 H152 L140 78 Z"/>
+    <path d="M492 74 L508 94 H497 L512 120 L482 90 H495 L484 74 Z"/>
+    <path d="M150 236 L164 254 H155 L168 276 L142 250 H153 L144 236 Z"/>
+    <path d="M494 238 L508 256 H499 L512 278 L486 252 H497 L488 238 Z"/>
+  </g>
+
   <g stroke="#4a90e2" stroke-width="2.5" stroke-linecap="round" opacity="0.8">
-    <g transform="translate(148 86)"><path d="M0 -9 V9 M-9 0 H9 M-6.3 -6.3 L6.3 6.3 M-6.3 6.3 L6.3 -6.3"/></g>
-    <g transform="translate(500 78)"><path d="M0 -11 V11 M-11 0 H11 M-7.8 -7.8 L7.8 7.8 M-7.8 7.8 L7.8 -7.8"/></g>
-    <g transform="translate(520 246)"><path d="M0 -8 V8 M-8 0 H8 M-5.6 -5.6 L5.6 5.6 M-5.6 5.6 L5.6 -5.6"/></g>
-    <g transform="translate(126 240)"><path d="M0 -10 V10 M-10 0 H10 M-7 -7 L7 7 M-7 7 L7 -7"/></g>
+    <path d="M78 168 v14 M71 175 h14 M74 171 l8 8 M82 171 l-8 8"/>
+    <path d="M562 168 v14 M555 175 h14 M558 171 l8 8 M566 171 l-8 8"/>
   </g>
 </svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="Компьютеры DEC и первое спам-письмо">
+  <defs>
+    <linearGradient id="a6bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6faff"/>
+      <stop offset="1" stop-color="#dbe9fb"/>
+    </linearGradient>
+    <linearGradient id="a6term" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a90e2"/>
+      <stop offset="1" stop-color="#124a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="320" rx="24" fill="url(#a6bg)"/>
+
+  <g transform="translate(320 156)">
+    <rect x="-176" y="-92" width="352" height="184" rx="18" fill="#ffffff" stroke="#8fc0f0" stroke-width="4"/>
+    <g transform="translate(0 -18)">
+      <rect x="-96" y="-46" width="192" height="112" rx="14" fill="url(#a6term)"/>
+      <rect x="-74" y="-26" width="148" height="58" rx="8" fill="#0b2a5b"/>
+      <g stroke="#6fe3a1" stroke-width="5" stroke-linecap="round">
+        <path d="M-54 -8 H-12 M-54 8 H30"/>
+      </g>
+      <text x="0" y="86" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="#1a5fb4" letter-spacing="3">DEC</text>
+    </g>
+  </g>
+
+  <g fill="#ffd166" stroke="#e6a700" stroke-width="3" stroke-linejoin="round">
+    <path d="M104 84 l20 -34 l14 34 h-14 l12 22 h-40 l12 -22 z"/>
+  </g>
+  <g fill="#ffffff" stroke="#8fc0f0" stroke-width="3">
+    <rect x="86" y="150" width="66" height="44" rx="6" transform="rotate(-10 119 172)"/>
+    <path d="M90 154 l32 22 l30 -22" fill="none" transform="rotate(-10 119 172)"/>
+    <rect x="104" y="208" width="66" height="44" rx="6" transform="rotate(8 137 230)"/>
+    <path d="M108 212 l32 22 l30 -22" fill="none" transform="rotate(8 137 230)"/>
+  </g>
+  <g fill="#ffffff" stroke="#8fc0f0" stroke-width="3">
+    <rect x="482" y="158" width="66" height="44" rx="6" transform="rotate(10 515 180)"/>
+    <path d="M486 162 l32 22 l30 -22" fill="none" transform="rotate(10 515 180)"/>
+    <rect x="470" y="214" width="66" height="44" rx="6" transform="rotate(-8 503 236)"/>
+    <path d="M474 218 l32 22 l30 -22" fill="none" transform="rotate(-8 503 236)"/>
+  </g>
+</svg>

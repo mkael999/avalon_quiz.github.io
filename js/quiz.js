@@ -82,15 +82,15 @@ function maxPointsFor(question) {
 }
 
 /**
- * Баллы за выбор игрока: по question.points за каждый верный вариант,
- * минус столько же за каждый лишний (если не отключено через penalty: false).
+ * Баллы за выбор игрока: по question.points за каждый верный вариант.
+ * Штраф за лишние варианты выключен по умолчанию, включается penalty: true.
  */
 function scoreForSelection(question, selected) {
   const correct = correctIds(question);
   const perOption = questionPoints(question);
   const hit = selected.filter((id) => correct.includes(id)).length;
   const miss = selected.length - hit;
-  const penalty = question.penalty === false ? 0 : miss * perOption;
+  const penalty = question.penalty === true ? miss * perOption : 0;
   return Math.max(0, hit * perOption - penalty);
 }
 

@@ -98,7 +98,7 @@ export function normalizeQuiz(raw) {
       ...question,
       points,
       multi: Boolean(question.multi ?? defaults.multi ?? false),
-      penalty: question.penalty ?? defaults.penalty ?? true,
+      penalty: question.penalty ?? defaults.penalty ?? false,
       blockTitle: defaults.blockTitle || "",
       blockIndex: defaults.blockIndex ?? null
     });

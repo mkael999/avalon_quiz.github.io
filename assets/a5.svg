@@ -1,29 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="Чайник с кодом 418">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="Кофеварка в прямой трансляции">
   <defs>
     <linearGradient id="a5bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f6faff"/>
       <stop offset="1" stop-color="#dbe9fb"/>
     </linearGradient>
-    <linearGradient id="a5pot" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="a5machine" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#4a90e2"/>
       <stop offset="1" stop-color="#124a8a"/>
     </linearGradient>
   </defs>
   <rect width="640" height="320" rx="24" fill="url(#a5bg)"/>
-  <g transform="translate(320 176)">
-    <ellipse cx="0" cy="92" rx="132" ry="16" fill="#8fc0f0" opacity="0.35"/>
-    <path d="M-92 -18 h184 a14 14 0 0 1 14 14 v24 a106 106 0 0 1 -212 0 v-24 a14 14 0 0 1 14 -14 z" fill="url(#a5pot)"/>
-    <path d="M-92 -18 C-140 -18 -156 12 -150 40" fill="none" stroke="#124a8a" stroke-width="14" stroke-linecap="round"/>
-    <path d="M104 4 a30 30 0 0 1 0 44" fill="none" stroke="#124a8a" stroke-width="12" stroke-linecap="round"/>
-    <ellipse cx="0" cy="-18" rx="92" ry="14" fill="#cfe3fa"/>
-    <rect x="-28" y="-46" width="56" height="20" rx="10" fill="#1a5fb4"/>
-    <text x="0" y="60" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="800" fill="#ffffff">418</text>
-    <path d="M-40 -74 c-14 -14 14 -22 0 -38" fill="none" stroke="#8fc0f0" stroke-width="7" stroke-linecap="round"/>
-    <path d="M10 -74 c-14 -14 14 -22 0 -38" fill="none" stroke="#8fc0f0" stroke-width="7" stroke-linecap="round"/>
+
+  <g transform="translate(320 168)">
+    <rect x="-190" y="-118" width="380" height="236" rx="18" fill="#ffffff" stroke="#8fc0f0" stroke-width="4"/>
+    <rect x="-190" y="-118" width="380" height="40" rx="18" fill="#dbe9fb"/>
+    <rect x="-190" y="-96" width="380" height="18" fill="#dbe9fb"/>
+    <circle cx="126" cy="-98" r="7" fill="#ff5b5b"/>
+    <text x="98" y="-92" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#d64545" letter-spacing="2">LIVE</text>
+
+    <g transform="translate(0 26)">
+      <ellipse cx="0" cy="84" rx="110" ry="14" fill="#8fc0f0" opacity="0.35"/>
+      <rect x="-84" y="-70" width="168" height="154" rx="16" fill="url(#a5machine)"/>
+      <rect x="-60" y="-44" width="120" height="34" rx="9" fill="#cfe3fa"/>
+      <rect x="-36" y="-4" width="72" height="9" rx="4" fill="#8fc0f0"/>
+      <path d="M-34 8 h68 v38 a11 11 0 0 1 -11 11 h-46 a11 11 0 0 1 -11 -11 z" fill="#ffffff"/>
+      <circle cx="54" cy="-50" r="8" fill="#ff6b6b"/>
+      <path d="M-32 -74 c-11 -12 11 -18 0 -30" fill="none" stroke="#cfe3fa" stroke-width="6" stroke-linecap="round"/>
+      <path d="M2 -74 c-11 -12 11 -18 0 -30" fill="none" stroke="#cfe3fa" stroke-width="6" stroke-linecap="round"/>
+    </g>
   </g>
+
   <g stroke="#4a90e2" stroke-width="2.5" stroke-linecap="round" opacity="0.8">
-    <path d="M96 70 v14 M89 77 h14 M92 73 l8 8 M100 73 l-8 8"/>
-    <path d="M548 82 v14 M541 89 h14 M544 85 l8 8 M552 85 l-8 8"/>
-    <path d="M118 252 v14 M111 259 h14 M114 255 l8 8 M122 255 l-8 8"/>
+    <path d="M84 58 v14 M77 65 h14 M80 61 l8 8 M88 61 l-8 8"/>
+    <path d="M556 262 v14 M549 269 h14 M552 265 l8 8 M560 265 l-8 8"/>
   </g>
 </svg>

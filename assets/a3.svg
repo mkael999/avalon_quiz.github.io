@@ -1,23 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="Щит устойчивости с галочкой">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="Плед и статическое электричество">
   <defs>
     <linearGradient id="a3bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f6faff"/>
       <stop offset="1" stop-color="#dbe9fb"/>
     </linearGradient>
-    <linearGradient id="a3shield" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="a3plaid" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#4a90e2"/>
       <stop offset="1" stop-color="#124a8a"/>
     </linearGradient>
   </defs>
   <rect width="640" height="320" rx="24" fill="url(#a3bg)"/>
-  <path d="M320 46 L436 88 V166 C436 218 386 254 320 276 C254 254 204 218 204 166 V88 Z"
-        fill="url(#a3shield)" stroke="#0b2a5b" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M266 160 L306 200 L382 118" fill="none" stroke="#ffffff" stroke-width="18"
-        stroke-linecap="round" stroke-linejoin="round"/>
-  <g stroke="#4a90e2" stroke-width="2.5" stroke-linecap="round" opacity="0.8">
-    <g transform="translate(120 84)"><path d="M0 -10 V10 M-10 0 H10 M-7 -7 L7 7 M-7 7 L7 -7"/></g>
-    <g transform="translate(522 92)"><path d="M0 -8 V8 M-8 0 H8 M-5.6 -5.6 L5.6 5.6 M-5.6 5.6 L5.6 -5.6"/></g>
-    <g transform="translate(504 242)"><path d="M0 -10 V10 M-10 0 H10 M-7 -7 L7 7 M-7 7 L7 -7"/></g>
-    <g transform="translate(136 236)"><path d="M0 -8 V8 M-8 0 H8 M-5.6 -5.6 L5.6 5.6 M-5.6 5.6 L5.6 -5.6"/></g>
+
+  <g transform="translate(320 170)">
+    <ellipse cx="0" cy="86" rx="150" ry="16" fill="#8fc0f0" opacity="0.35"/>
+    <rect x="-132" y="-74" width="264" height="148" rx="20" fill="url(#a3plaid)"/>
+    <g stroke="#ffffff" stroke-width="4" opacity="0.35">
+      <path d="M-90 -74 V74 M-45 -74 V74 M0 -74 V74 M45 -74 V74 M90 -74 V74"/>
+      <path d="M-132 -22 H132 M-132 26 H132"/>
+    </g>
+    <g stroke="#cfe3fa" stroke-width="7" stroke-linecap="round">
+      <path d="M-114 74 v22 M-92 74 v16 M-70 74 v22 M-48 74 v16 M-26 74 v22 M-4 74 v16 M18 74 v22 M40 74 v16 M62 74 v22 M84 74 v16 M106 74 v22 M114 74 v16"/>
+    </g>
   </g>
+
+  <g fill="#ffd166" stroke="#e6a700" stroke-width="3" stroke-linejoin="round">
+    <path d="M120 68 L142 96 H127 L146 130 L108 92 H124 L110 68 Z"/>
+    <path d="M520 60 L540 86 H526 L544 118 L508 82 H523 L510 60 Z"/>
+    <path d="M126 232 L146 256 H132 L150 286 L116 252 H130 L118 232 Z"/>
+    <path d="M516 230 L536 254 H522 L540 284 L506 250 H520 L508 230 Z"/>
+  </g>
+
+  <text x="320" y="40" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#1f6fd0" letter-spacing="4">STATIC</text>
 </svg>

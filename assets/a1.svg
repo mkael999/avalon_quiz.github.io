@@ -1,22 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="Восемь бит">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="Капля кофе на клавиатуре и автоматическое подтверждение">
   <defs>
     <linearGradient id="a1bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f6faff"/>
       <stop offset="1" stop-color="#dbe9fb"/>
     </linearGradient>
+    <linearGradient id="a1key" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eaf3ff"/>
+    </linearGradient>
+    <linearGradient id="a1coffee" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b07a4a"/>
+      <stop offset="1" stop-color="#6f4522"/>
+    </linearGradient>
   </defs>
   <rect width="640" height="320" rx="24" fill="url(#a1bg)"/>
-  <circle cx="320" cy="160" r="104" fill="#ffffff" opacity="0.65"/>
-  <circle cx="320" cy="160" r="104" fill="none" stroke="#8fc0f0" stroke-width="3" stroke-dasharray="6 10"/>
-  <text x="320" y="212" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="150" font-weight="800" fill="#1a5fb4">8</text>
-  <g stroke="#4a90e2" stroke-width="3" stroke-linecap="round">
-    <g transform="translate(320 56)"><path d="M0 -10 V10 M-10 0 H10 M-7 -7 L7 7 M-7 7 L7 -7"/></g>
-    <g transform="translate(424 96)"><path d="M0 -9 V9 M-9 0 H9 M-6.3 -6.3 L6.3 6.3 M-6.3 6.3 L6.3 -6.3"/></g>
-    <g transform="translate(452 160)"><path d="M0 -10 V10 M-10 0 H10 M-7 -7 L7 7 M-7 7 L7 -7"/></g>
-    <g transform="translate(424 224)"><path d="M0 -9 V9 M-9 0 H9 M-6.3 -6.3 L6.3 6.3 M-6.3 6.3 L6.3 -6.3"/></g>
-    <g transform="translate(320 264)"><path d="M0 -10 V10 M-10 0 H10 M-7 -7 L7 7 M-7 7 L7 -7"/></g>
-    <g transform="translate(216 224)"><path d="M0 -9 V9 M-9 0 H9 M-6.3 -6.3 L6.3 6.3 M-6.3 6.3 L6.3 -6.3"/></g>
-    <g transform="translate(188 160)"><path d="M0 -10 V10 M-10 0 H10 M-7 -7 L7 7 M-7 7 L7 -7"/></g>
-    <g transform="translate(216 96)"><path d="M0 -9 V9 M-9 0 H9 M-6.3 -6.3 L6.3 6.3 M-6.3 6.3 L6.3 -6.3"/></g>
+
+  <g transform="translate(320 176)">
+    <rect x="-186" y="-78" width="372" height="156" rx="18" fill="#cfe3fa" stroke="#8fc0f0" stroke-width="4"/>
+    <g fill="url(#a1key)" stroke="#8fc0f0" stroke-width="2.5">
+      <rect x="-166" y="-58" width="52" height="30" rx="7"/>
+      <rect x="-104" y="-58" width="52" height="30" rx="7"/>
+      <rect x="-42" y="-58" width="52" height="30" rx="7"/>
+      <rect x="20" y="-58" width="52" height="30" rx="7"/>
+      <rect x="82" y="-58" width="84" height="30" rx="7"/>
+
+      <rect x="-166" y="-16" width="52" height="30" rx="7"/>
+      <rect x="-104" y="-16" width="52" height="30" rx="7"/>
+      <rect x="-42" y="-16" width="52" height="30" rx="7"/>
+      <rect x="20" y="-16" width="52" height="30" rx="7"/>
+      <rect x="82" y="-16" width="84" height="30" rx="7"/>
+
+      <rect x="-166" y="26" width="84" height="30" rx="7"/>
+      <rect x="-72" y="26" width="52" height="30" rx="7"/>
+      <rect x="-10" y="26" width="52" height="30" rx="7"/>
+      <rect x="52" y="26" width="52" height="30" rx="7"/>
+      <rect x="114" y="26" width="52" height="30" rx="7"/>
+    </g>
+
+    <g transform="translate(-16 -1)">
+      <path d="M0 -26 C22 -8 26 6 14 16 C4 24 -12 22 -18 10 C-24 -2 -14 -12 0 -26 Z" fill="url(#a1coffee)" opacity="0.92"/>
+      <ellipse cx="0" cy="20" rx="34" ry="10" fill="#6f4522" opacity="0.35"/>
+      <circle cx="-4" cy="2" r="4" fill="#ffffff" opacity="0.5"/>
+    </g>
+  </g>
+
+  <g transform="translate(508 96)">
+    <circle r="40" fill="#ffffff" stroke="#1f9d63" stroke-width="6"/>
+    <path d="M-16 2 L-4 16 L18 -12" fill="none" stroke="#1f9d63" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g fill="none" stroke="#1f6fd0" stroke-width="5" stroke-linecap="round" opacity="0.85">
+    <path d="M486 168 C462 190 448 200 430 208"/>
+    <path d="M494 178 C476 196 464 204 450 210"/>
+  </g>
+
+  <g stroke="#4a90e2" stroke-width="2.5" stroke-linecap="round" opacity="0.8">
+    <path d="M92 74 v14 M85 81 h14 M88 77 l8 8 M96 77 l-8 8"/>
+    <path d="M110 258 v14 M103 265 h14 M106 261 l8 8 M114 261 l-8 8"/>
   </g>
 </svg>

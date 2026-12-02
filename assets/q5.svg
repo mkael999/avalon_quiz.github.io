@@ -1,30 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="Сервер и знак вопроса">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-label="Веб-камера и загадочный предмет со знаком вопроса">
   <defs>
     <linearGradient id="q5bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f6faff"/>
       <stop offset="1" stop-color="#dbe9fb"/>
     </linearGradient>
-    <linearGradient id="q5srv" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="q5card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eaf3ff"/>
+    </linearGradient>
+    <linearGradient id="q5cam" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1a5fb4"/>
       <stop offset="1" stop-color="#0b2a5b"/>
     </linearGradient>
   </defs>
   <rect width="640" height="320" rx="24" fill="url(#q5bg)"/>
-  <g transform="translate(250 168)">
-    <rect x="-96" y="-84" width="192" height="52" rx="12" fill="url(#q5srv)"/>
-    <rect x="-96" y="-18" width="192" height="52" rx="12" fill="url(#q5srv)" opacity="0.85"/>
-    <rect x="-96" y="48" width="192" height="52" rx="12" fill="url(#q5srv)" opacity="0.7"/>
-    <circle cx="-70" cy="-58" r="6" fill="#8fc0f0"/>
-    <circle cx="-70" cy="8" r="6" fill="#8fc0f0"/>
-    <circle cx="-70" cy="74" r="6" fill="#8fc0f0"/>
-    <path d="M-40 -58 H60 M-40 8 H60 M-40 74 H60" stroke="#4a90e2" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+
+  <g transform="translate(238 172)">
+    <ellipse cx="0" cy="86" rx="118" ry="15" fill="#8fc0f0" opacity="0.35"/>
+    <rect x="-104" y="-76" width="208" height="152" rx="18" fill="url(#q5card)" stroke="#8fc0f0" stroke-width="4"/>
+    <circle cx="0" cy="0" r="52" fill="#dbe9fb"/>
+    <text x="0" y="28" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="88" font-weight="800" fill="#1f6fd0">?</text>
+    <path d="M-62 76 h124" stroke="#8fc0f0" stroke-width="8" stroke-linecap="round"/>
   </g>
-  <g transform="translate(470 150)">
-    <circle r="76" fill="#ffffff" stroke="#8fc0f0" stroke-width="5"/>
-    <text x="0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="104" font-weight="800" fill="#1f6fd0">?</text>
+
+  <g transform="translate(500 118)">
+    <rect x="-56" y="-34" width="112" height="68" rx="16" fill="url(#q5cam)"/>
+    <circle cx="0" cy="0" r="21" fill="#4a90e2"/>
+    <circle cx="0" cy="0" r="10" fill="#ffffff"/>
+    <circle cx="38" cy="-18" r="6" fill="#ff6b6b"/>
+    <path d="M0 34 v26" stroke="#0b2a5b" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-26 60 h52" stroke="#0b2a5b" stroke-width="10" stroke-linecap="round"/>
   </g>
+
+  <g fill="none" stroke="#4a90e2" stroke-width="4" stroke-linecap="round" opacity="0.8">
+    <path d="M446 134 C412 152 396 160 378 166"/>
+    <path d="M448 146 C420 162 404 170 388 174"/>
+    <path d="M450 158 C430 170 416 176 402 180"/>
+  </g>
+
   <g stroke="#4a90e2" stroke-width="2.5" stroke-linecap="round" opacity="0.8">
-    <path d="M98 66 v14 M91 73 h14 M94 69 l8 8 M102 69 l-8 8"/>
-    <path d="M556 262 v14 M549 269 h14 M552 265 l8 8 M560 265 l-8 8"/>
+    <path d="M86 66 v14 M79 73 h14 M82 69 l8 8 M90 69 l-8 8"/>
+    <path d="M112 262 v14 M105 269 h14 M108 265 l8 8 M116 265 l-8 8"/>
   </g>
 </svg>
