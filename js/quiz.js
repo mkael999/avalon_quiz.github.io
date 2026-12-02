@@ -282,12 +282,6 @@ function disableOptions() {
   });
 }
 
-function selectedOptionIds() {
-  return [...document.querySelectorAll("#optionsList .option.is-selected")].map(
-    (button) => button.dataset.option
-  );
-}
-
 function updateMultiButton(locked) {
   const button = $("submitMultiButton");
   if (!button || button.hidden) return;
